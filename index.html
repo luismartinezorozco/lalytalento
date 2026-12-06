@@ -692,8 +692,8 @@
                             <textarea id="pay-notes" rows="2" placeholder="Agrega notas, detalles de transporte, etc." class="w-full border border-gray-200 bg-white rounded-xl p-3 text-sm focus:border-[#bb7434] outline-none shadow-sm box-border resize-none"></textarea>
                         </div>
                         
-                        <div class="mt-1 p-3 bg-gray-50 rounded-xl border border-gray-200 border-dashed">
-                            <label class="block text-[10px] sm:text-xs font-bold text-gray-500 mb-2 uppercase tracking-wide text-center">Comprobante de WhatsApp (Opcional)</label>
+                        <div id="pay-receipt-box" class="mt-1 p-3 bg-gray-50 rounded-xl border border-gray-200 border-dashed transition-colors">
+                            <label class="block text-[10px] sm:text-xs font-bold text-gray-600 mb-2 uppercase tracking-wide text-center">Comprobante de WhatsApp <span class="text-red-500 font-black">(Obligatorio) *</span></label>
                             <div class="flex flex-col items-center justify-center relative">
                                 <img id="pay-receipt-preview" src="" decoding="async" class="max-h-32 rounded-lg object-contain hidden mb-3 shadow-sm border border-gray-200">
                                 <label class="cursor-pointer bg-white text-gray-700 px-4 py-2.5 rounded-xl text-xs font-black border border-gray-200 shadow-sm hover:bg-gray-100 hover:text-[#bb7434] hover:border-[#bb7434]/40 active:scale-95 flex items-center gap-2">
@@ -3601,6 +3601,8 @@
                         preview.src = compressedBase64;
                         preview.classList.remove('hidden');
                         document.getElementById('pay-receipt-remove').classList.remove('hidden');
+                        const receiptBox = document.getElementById('pay-receipt-box');
+                        if (receiptBox) receiptBox.classList.remove('border-red-400', 'bg-red-50/60');
                     };
                     img.src = ev.target.result;
                 };
@@ -3615,6 +3617,8 @@
             preview.classList.add('hidden');
             document.getElementById('pay-receipt-remove').classList.add('hidden');
             document.getElementById('pay-receipt-input').value = '';
+            const receiptBox = document.getElementById('pay-receipt-box');
+            if (receiptBox) receiptBox.classList.remove('border-red-400', 'bg-red-50/60');
         };
 
         window.openPaymentModal = () => {
@@ -3679,6 +3683,17 @@
 
             if(!w.bankName || !w.bankNumber) {
                 window.showToast('Configura tu info bancaria primero', 'error');
+                return;
+            }
+
+            const receiptBase64Check = document.getElementById('pay-receipt-base64').value;
+            if (!receiptBase64Check) {
+                const receiptBox = document.getElementById('pay-receipt-box');
+                if (receiptBox) {
+                    receiptBox.classList.add('border-red-400', 'bg-red-50/60');
+                    receiptBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                window.showToast('Debes adjuntar la imagen del comprobante para crear la cuenta de cobro', 'error');
                 return;
             }
 
