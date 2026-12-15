@@ -13,13 +13,15 @@
     <link rel="icon" type="image/svg+xml" href="https://www.image2url.com/r2/default/images/1788374834690-45577bd2-1651-4ed7-ad3b-d8813e90ef11.svg">
     
     <!-- Configuraciones PWA para iOS y Android -->
-    <meta name="theme-color" content="#2d170e">
+    <meta name="theme-color" content="#1c0e08">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="LALY Talento">
     <link rel="apple-touch-icon" href="https://wsrv.nl/?url=https://www.image2url.com/r2/default/images/1788374834690-45577bd2-1651-4ed7-ad3b-d8813e90ef11.svg&output=png&w=180&h=180">
     
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, viewport-fit=cover">
     <title>LALY TALENTO</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
@@ -31,7 +33,7 @@
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     
     <style>
         :root {
@@ -326,6 +328,324 @@
             display: block;
             width: 100%;
             height: 170px;
+        }
+
+        /* =====================================================================
+           APP SKIN — apariencia de app nativa (iOS / Android)
+           Solo presentación: no cambia IDs, clases usadas por JS ni lógica.
+           ===================================================================== */
+        :root {
+            --accent-grad: linear-gradient(135deg, #e09a55 0%, #bb7434 48%, #94511d 100%);
+            --dark-grad: linear-gradient(140deg, #3d2013 0%, #2d170e 48%, #1a0c06 100%);
+            --mint: #7be4af;
+            --canvas: #f5f1ec;
+            --field: #f3eee8;
+            --radius-card: 22px;
+            --radius-field: 14px;
+            --shadow-card: 0 1px 1px rgba(45, 23, 14, 0.03), 0 2px 6px rgba(45, 23, 14, 0.04), 0 14px 34px -18px rgba(45, 23, 14, 0.2);
+            --shadow-float: 0 20px 50px -14px rgba(24, 12, 7, 0.38), 0 4px 14px rgba(24, 12, 7, 0.08);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Roboto', system-ui, sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif; letter-spacing: -0.03em; }
+        ::placeholder { color: #a99d94; opacity: 1; }
+
+        /* Lienzo con brillo suave de marca (se queda fijo mientras se desplaza el contenido) */
+        #app-layout > .flex-1 { background-color: var(--canvas); }
+        #main-content {
+            background:
+                radial-gradient(900px 420px at 105% -8%, rgba(224, 154, 85, 0.16), transparent 60%),
+                radial-gradient(700px 380px at -12% 108%, rgba(123, 228, 175, 0.10), transparent 60%),
+                var(--canvas);
+            scroll-padding-top: 1rem;
+        }
+
+        /* ---------- Barra lateral (escritorio) ---------- */
+        #app-layout > aside {
+            background:
+                radial-gradient(320px 260px at 0% 0%, rgba(187, 116, 52, 0.22), transparent 65%),
+                radial-gradient(280px 240px at 100% 100%, rgba(187, 116, 52, 0.10), transparent 70%),
+                #1c0e08;
+        }
+        #desktop-nav button { border-radius: 14px; }
+
+        /* ---------- Cabecera móvil tipo app ---------- */
+        @media (max-width: 1023.98px) {
+            #app-layout header {
+                position: relative;
+                background:
+                    radial-gradient(260px 140px at 100% 0%, rgba(224, 154, 85, 0.35), transparent 70%),
+                    var(--dark-grad);
+                border-bottom: 0;
+                border-radius: 0 0 26px 26px;
+                padding-bottom: 0.95rem;
+                box-shadow: 0 12px 30px -14px rgba(24, 12, 7, 0.55);
+            }
+            #app-layout header h2 { font-size: 15px; letter-spacing: -0.01em; }
+            #app-layout header button {
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.1);
+                border-color: rgba(255, 255, 255, 0.14);
+                padding: 0.5rem 0.85rem;
+            }
+        }
+
+        /* ---------- Barra de pestañas inferior (glass, estilo iOS / Material 3) ---------- */
+        #mobile-nav-wrapper {
+            background: rgba(255, 255, 255, 0.8);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            backdrop-filter: blur(22px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 26px;
+            padding: 6px;
+            box-shadow: var(--shadow-float), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+        #mobile-nav button {
+            color: #8f847c;
+            border-radius: 18px;
+            min-height: 54px;
+            padding-top: 6px;
+            padding-bottom: 5px;
+            gap: 3px;
+        }
+        #mobile-nav button[data-active="true"] { color: #2d170e; }
+        #mobile-nav .mobile-icon-pill {
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: transparent;
+            transition: background-color 0.25s ease, transform 0.4s var(--ease-spring), box-shadow 0.25s ease, color 0.2s ease;
+        }
+        #mobile-nav button[data-active="true"] .mobile-icon-pill {
+            background: var(--accent-grad);
+            color: #ffffff;
+            transform: translateY(-1px) scale(1.06);
+            box-shadow: 0 8px 18px -8px rgba(187, 116, 52, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        #mobile-nav button > span { font-size: 10px; letter-spacing: -0.01em; }
+        #mobile-nav button[data-active="true"] > span { color: #9a5520; font-weight: 800; }
+        #mobile-nav .mobile-icon-pill > span { border: 2px solid #ffffff; background: #ef4444; }
+
+        /* ---------- Tarjetas ---------- */
+        .card-shadow {
+            box-shadow: var(--shadow-card);
+            border-color: rgba(45, 23, 14, 0.06);
+        }
+        #main-content .rounded-2xl, #invite-register-screen .rounded-2xl { border-radius: 20px; }
+        #main-content .rounded-3xl, #invite-register-screen .rounded-3xl { border-radius: 28px; }
+        #main-content .rounded-xl { border-radius: 14px; }
+        #main-content span.rounded-md, #main-content span.rounded,
+        .modal-content span.rounded-md { border-radius: 999px; }
+
+        /* Cabeceras hero con más vida */
+        .hero-glow-bg {
+            background-image:
+                radial-gradient(420px 300px at 100% 0%, rgba(232, 150, 80, 0.42), transparent 62%),
+                radial-gradient(360px 260px at 0% 105%, rgba(123, 228, 175, 0.14), transparent 65%),
+                radial-gradient(300px 200px at 55% 130%, rgba(187, 116, 52, 0.28), transparent 70%),
+                linear-gradient(140deg, #1a0c06 0%, #2d170e 52%, #4a2614 100%);
+            box-shadow: 0 26px 50px -22px rgba(45, 23, 14, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* ---------- Botones con degradado y relieve ---------- */
+        button.bg-\[\#bb7434\], a.bg-\[\#bb7434\] {
+            background-image: var(--accent-grad);
+            box-shadow: 0 10px 22px -10px rgba(187, 116, 52, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+        button.bg-\[\#2d170e\] {
+            background-image: var(--dark-grad);
+            box-shadow: 0 10px 22px -12px rgba(24, 12, 7, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        button.bg-blue-600 {
+            background-image: linear-gradient(135deg, #5b93ff 0%, #2563eb 55%, #1d4ed8 100%);
+            box-shadow: 0 10px 22px -10px rgba(37, 99, 235, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        button.bg-emerald-600 {
+            background-image: linear-gradient(135deg, #34d399 0%, #059669 60%, #047857 100%);
+            box-shadow: 0 10px 22px -10px rgba(5, 150, 105, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        button.bg-amber-500 {
+            background-image: linear-gradient(135deg, #fcd34d 0%, #f59e0b 50%, #d97706 100%);
+            box-shadow: 0 10px 22px -10px rgba(217, 119, 6, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        button.bg-\[\#7be4af\] {
+            background-image: linear-gradient(135deg, #a5f3cc 0%, #7be4af 45%, #4fcf90 100%);
+            box-shadow: 0 10px 22px -10px rgba(79, 207, 144, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+        @media (hover: hover) and (pointer: fine) {
+            button.bg-\[\#bb7434\]:hover, button.bg-\[\#2d170e\]:hover, button.bg-blue-600:hover,
+            button.bg-emerald-600:hover, button.bg-amber-500:hover, button.bg-\[\#7be4af\]:hover { filter: brightness(1.06); }
+        }
+        button:disabled { opacity: 0.72; cursor: progress; }
+        .modal-content button.rounded-xl, #login-screen button.rounded-xl, #invite-register-screen button { border-radius: 16px; }
+
+        /* ---------- Campos rellenos estilo iOS / Material ---------- */
+        input:not([type="hidden"]):not([type="file"]):not([type="checkbox"]), select, textarea {
+            background-color: var(--field) !important;
+            border: 1.5px solid transparent !important;
+            border-radius: var(--radius-field) !important;
+            box-shadow: none !important;
+            color: #2a1d16;
+        }
+        input:not([type="hidden"]):not([type="file"]):not([type="checkbox"]):focus, select:focus, textarea:focus {
+            background-color: #ffffff !important;
+            border-color: rgba(187, 116, 52, 0.7) !important;
+            box-shadow: 0 0 0 4px rgba(187, 116, 52, 0.14) !important;
+        }
+        .date-input-shell {
+            background-color: var(--field);
+            border: 1.5px solid transparent;
+            border-radius: var(--radius-field);
+        }
+        .date-input-shell:focus-within { border-color: rgba(187, 116, 52, 0.7); box-shadow: 0 0 0 4px rgba(187, 116, 52, 0.14); }
+        .date-input-shell input[type="month"]:not([type="hidden"]):not([type="file"]):not([type="checkbox"]),
+        .date-input-shell input[type="date"]:not([type="hidden"]):not([type="file"]):not([type="checkbox"]) {
+            border: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+        }
+        input[type="checkbox"] { accent-color: #bb7434; }
+
+        /* ---------- Controles segmentados ---------- */
+        .login-type-btn { border-radius: 12px; }
+        .login-type-btn.active {
+            box-shadow: 0 6px 16px -8px rgba(45, 23, 14, 0.35), 0 1px 2px rgba(45, 23, 14, 0.06);
+        }
+
+        /* ---------- Modales: hoja inferior en móvil, diálogo en escritorio ---------- */
+        @keyframes backdropIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes dialogIn {
+            from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.96); }
+            to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+        @keyframes sheetUp {
+            from { transform: translate3d(0, 100%, 0); }
+            to { transform: translate3d(0, 0, 0); }
+        }
+        .modal-backdrop { background-color: rgba(20, 10, 5, 0.5); }
+        .modal-backdrop.active { animation: backdropIn 0.22s ease-out both; }
+        .modal-content {
+            border: 0;
+            border-radius: 28px;
+            box-shadow: 0 30px 80px -20px rgba(20, 10, 5, 0.5), 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+        .modal-backdrop.active .modal-content { animation: dialogIn 0.32s var(--ease-out) both; }
+        .modal-content h3 { letter-spacing: -0.025em; }
+        .modal-content > div:first-child.border-b { border-bottom-color: rgba(45, 23, 14, 0.06); }
+
+        @media (max-width: 640px) {
+            .modal-backdrop {
+                padding: 0;
+                padding-top: env(safe-area-inset-top, 0px);
+                align-items: flex-end;
+            }
+            .modal-content {
+                max-width: 100% !important;
+                border-radius: 28px 28px 0 0;
+                max-height: 94dvh;
+                padding-bottom: env(safe-area-inset-bottom, 0px);
+            }
+            .modal-backdrop.active .modal-content { animation: sheetUp 0.42s var(--ease-out) both; }
+            .modal-content::before {
+                content: '';
+                display: block;
+                flex-shrink: 0;
+                width: 40px;
+                height: 5px;
+                border-radius: 999px;
+                background: rgba(45, 23, 14, 0.16);
+                margin: 8px auto 0;
+            }
+        }
+
+        /* ---------- Notificaciones (toast) ---------- */
+        .toast-ok, .toast-error {
+            -webkit-backdrop-filter: blur(18px) saturate(170%);
+            backdrop-filter: blur(18px) saturate(170%);
+            border-radius: 18px;
+            box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.45);
+        }
+        .toast-ok { background: rgba(30, 18, 12, 0.88); color: #fff; border: 1px solid rgba(255, 255, 255, 0.08); }
+        .toast-error { background: linear-gradient(135deg, rgba(239, 68, 68, 0.95), rgba(220, 38, 38, 0.95)); color: #fff; }
+
+        /* ---------- Login con fondo vivo ---------- */
+        @keyframes blobFloat {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(4%, -5%, 0) scale(1.08); }
+        }
+        @keyframes riseIn {
+            from { opacity: 0; transform: translate3d(0, 22px, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        @keyframes logoPop {
+            0% { opacity: 0; transform: scale(0.7) rotate(-8deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0); }
+        }
+        #login-screen {
+            background:
+                radial-gradient(40rem 30rem at 0% 0%, rgba(224, 154, 85, 0.28), transparent 60%),
+                radial-gradient(36rem 28rem at 100% 100%, rgba(123, 228, 175, 0.12), transparent 60%),
+                linear-gradient(165deg, #170a05 0%, #2d170e 55%, #1f0f08 100%);
+            padding-top: calc(1rem + env(safe-area-inset-top, 0px));
+            padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+        }
+        #login-screen::before, #login-screen::after {
+            content: '';
+            position: fixed;
+            border-radius: 999px;
+            pointer-events: none;
+            filter: blur(60px);
+            z-index: 0;
+            animation: blobFloat 14s ease-in-out infinite;
+        }
+        #login-screen::before {
+            width: 320px; height: 320px; top: -80px; right: -90px;
+            background: rgba(224, 154, 85, 0.45);
+        }
+        #login-screen::after {
+            width: 280px; height: 280px; bottom: -90px; left: -80px;
+            background: rgba(123, 228, 175, 0.22);
+            animation-delay: -7s;
+        }
+        #login-screen > div { position: relative; z-index: 1; }
+        #login-screen > div > div:first-child { animation: logoPop 0.6s var(--ease-spring) both; border-radius: 26px; }
+        #login-screen > div > div:nth-child(2) { animation: riseIn 0.55s var(--ease-out) 0.08s both; }
+        #login-screen > div > div:nth-child(3) {
+            animation: riseIn 0.6s var(--ease-out) 0.16s both;
+            border-radius: 30px;
+            box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        /* Pantalla pública de registro: respeta el notch */
+        #invite-register-screen > div {
+            padding-top: calc(1rem + env(safe-area-inset-top, 0px));
+            padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+        }
+
+        /* ---------- Transiciones de vista y entrada escalonada ---------- */
+        @keyframes viewEnter {
+            from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.992); }
+            to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+        .view-enter { animation: viewEnter 0.38s var(--ease-out) both; }
+        @keyframes itemIn {
+            from { opacity: 0; transform: translate3d(0, 12px, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        .view-enter > div > section,
+        .view-enter > div > div { animation: itemIn 0.45s var(--ease-out) both; }
+        .view-enter > div > :nth-child(2) { animation-delay: 0.05s; }
+        .view-enter > div > :nth-child(3) { animation-delay: 0.1s; }
+        .view-enter > div > :nth-child(4) { animation-delay: 0.15s; }
+        .view-enter > div > :nth-child(5) { animation-delay: 0.2s; }
+
+        /* Lista con “tap” más marcado en móvil */
+        #main-content .card-shadow.cursor-pointer:active { transform: scale(0.975); }
+
+        @media (prefers-reduced-motion: reduce) {
+            #login-screen::before, #login-screen::after { animation: none; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1306,7 +1626,7 @@
         window.showToast = (message, type = 'success') => {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            toast.className = `px-5 py-3 rounded-2xl text-sm font-bold shadow-xl transition-transform transition-opacity duration-200 transform translate-y-4 opacity-0 flex items-center gap-3 w-full max-w-sm ${type === 'error' ? 'bg-red-500 text-white' : 'bg-gray-800 text-white'}`;
+            toast.className = `px-4 py-3.5 text-sm font-semibold transition-all duration-300 transform translate-y-4 opacity-0 flex items-center gap-3 w-full max-w-sm ${type === 'error' ? 'toast-error' : 'toast-ok'}`;
             const iconColor = type === 'error' ? 'text-white' : 'text-[#7be4af]';
             toast.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle'}" class="w-5 h-5 ${iconColor} shrink-0"></i> <span class="flex-1 min-w-0 truncate break-words whitespace-normal">${message}</span>`;
             container.appendChild(toast);
@@ -2907,48 +3227,91 @@
                 const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
                 const fontReg = await pdfDoc.embedFont(StandardFonts.Helvetica);
 
-                // Encabezado corporativo
-                certPage.drawRectangle({ x: 0, y: 712, width: 612, height: 80, color: rgb(45 / 255, 23 / 255, 14 / 255) });
-                certPage.drawText('LALY TALENTO', { x: 48, y: 754, size: 20, font: fontBold, color: rgb(1, 1, 1) });
-                certPage.drawText('CERTIFICADO DE FIRMA ELECTRONICA', { x: 48, y: 734, size: 11, font: fontReg, color: rgb(214 / 255, 163 / 255, 114 / 255) });
+                // ===== Paleta y utilidades de maquetaci\u00f3n (solo presentaci\u00f3n) =====
+                const cEspresso = rgb(45 / 255, 23 / 255, 14 / 255);
+                const cAccent = rgb(187 / 255, 116 / 255, 52 / 255);
+                const cSand = rgb(214 / 255, 178 / 255, 148 / 255);
+                const cInk = rgb(0.15, 0.11, 0.09);
+                const cMuted = rgb(0.5, 0.45, 0.42);
+                const cLine = rgb(0.92, 0.89, 0.86);
+                const cSoft = rgb(0.973, 0.961, 0.945);
+                const cGreen = rgb(0.06, 0.55, 0.35);
 
-                // Datos del documento y firmante
+                // Rect\u00e1ngulo redondeado v\u00eda path SVG (yTop = borde superior en coordenadas PDF)
+                const roundRect = (x, yTop, wR, hR, r, opts) => {
+                    const k = r * 0.4477;
+                    const path = `M ${r} 0 L ${wR - r} 0 C ${wR - k} 0 ${wR} ${k} ${wR} ${r} L ${wR} ${hR - r} C ${wR} ${hR - k} ${wR - k} ${hR} ${wR - r} ${hR} L ${r} ${hR} C ${k} ${hR} 0 ${hR - k} 0 ${hR - r} L 0 ${r} C 0 ${k} ${k} 0 ${r} 0 Z`;
+                    certPage.drawSvgPath(path, { x, y: yTop, ...opts });
+                };
+                const fitText = (txt, font, size, maxW) => {
+                    let t = String(txt || '');
+                    if (font.widthOfTextAtSize(t, size) <= maxW) return t;
+                    while (t.length > 1 && font.widthOfTextAtSize(t + '...', size) > maxW) t = t.slice(0, -1);
+                    return t + '...';
+                };
                 const cleanAscii = (txt) => String(txt || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7E]/g, '');
+                const certField = (label, value, x, yLabel, maxW, valueSize = 11) => {
+                    certPage.drawText(label, { x, y: yLabel, size: 7.5, font: fontBold, color: cMuted });
+                    certPage.drawText(fitText(value, fontBold, valueSize, maxW), { x, y: yLabel - 15, size: valueSize, font: fontBold, color: cInk });
+                };
+                const certSection = (label, y) => {
+                    certPage.drawRectangle({ x: 48, y: y - 2, width: 3, height: 12, color: cAccent });
+                    certPage.drawText(label, { x: 58, y, size: 9.5, font: fontBold, color: cEspresso });
+                };
 
-                certPage.drawText('INFORMACION DEL DOCUMENTO FIRMADO', { x: 48, y: 672, size: 11, font: fontBold, color: rgb(187 / 255, 116 / 255, 52 / 255) });
-                certPage.drawLine({ start: { x: 48, y: 665 }, end: { x: 564, y: 665 }, thickness: 1, color: rgb(0.88, 0.86, 0.84) });
+                // ===== Encabezado corporativo =====
+                certPage.drawRectangle({ x: 0, y: 700, width: 612, height: 92, color: cEspresso });
+                certPage.drawCircle({ x: 590, y: 792, size: 96, color: rgb(64 / 255, 34 / 255, 20 / 255) });
+                certPage.drawCircle({ x: 612, y: 800, size: 58, color: rgb(84 / 255, 44 / 255, 28 / 255) });
+                certPage.drawRectangle({ x: 0, y: 696, width: 612, height: 4, color: cAccent });
+                certPage.drawText('CERTIFICADO DE FIRMA ELECTRONICA', { x: 48, y: 758, size: 9, font: fontBold, color: cSand });
+                certPage.drawText('LALY TALENTO', { x: 48, y: 728, size: 26, font: fontBold, color: rgb(1, 1, 1) });
 
-                certPage.drawText(`Documento: ${cleanAscii(req.title)}`, { x: 48, y: 642, size: 11, font: fontBold, color: rgb(0.15, 0.15, 0.15) });
-                certPage.drawText(`Firmante: ${cleanAscii(fullName).toUpperCase()}`, { x: 48, y: 620, size: 11, font: fontReg, color: rgb(0.2, 0.2, 0.2) });
-                certPage.drawText(`Numero de Documento (CC): ${cleanAscii(w.document || '-')}`, { x: 48, y: 600, size: 11, font: fontReg, color: rgb(0.2, 0.2, 0.2) });
-                certPage.drawText(`Cargo / Rol: ${cleanAscii(w.role || 'Colaborador')}`, { x: 48, y: 580, size: 11, font: fontReg, color: rgb(0.2, 0.2, 0.2) });
-                certPage.drawText(`Fecha y Hora de Firma: ${cleanAscii(signedAtStr)}`, { x: 48, y: 560, size: 11, font: fontReg, color: rgb(0.2, 0.2, 0.2) });
-                certPage.drawText(`Codigo de Verificacion SHA-256: ${verificationCode}`, { x: 48, y: 540, size: 10, font: fontBold, color: rgb(0.1, 0.45, 0.25) });
+                roundRect(468, 765, 96, 24, 12, { color: cGreen });
+                certPage.drawText('FIRMADO', { x: 468 + (96 - fontBold.widthOfTextAtSize('FIRMADO', 10)) / 2, y: 749, size: 10, font: fontBold, color: rgb(1, 1, 1) });
 
-                // Recuadro con firma manuscrita
-                certPage.drawRectangle({
-                    x: 48, y: 345, width: 516, height: 165,
-                    borderColor: rgb(187 / 255, 116 / 255, 52 / 255),
-                    borderWidth: 1.2,
-                    color: rgb(0.985, 0.98, 0.975)
-                });
-                certPage.drawText('FIRMA MANUSCRITA DEL COLABORADOR', { x: 64, y: 490, size: 9, font: fontBold, color: rgb(0.45, 0.45, 0.45) });
+                // ===== Datos del documento y firmante =====
+                certSection('INFORMACION DEL DOCUMENTO FIRMADO', 664);
+                roundRect(48, 650, 516, 156, 14, { color: cSoft, borderColor: cLine, borderWidth: 0.8 });
+
+                certField('DOCUMENTO', cleanAscii(req.title), 66, 630, 480, 12);
+                certPage.drawLine({ start: { x: 66, y: 602 }, end: { x: 546, y: 602 }, thickness: 0.6, color: cLine });
+                certField('FIRMANTE', cleanAscii(fullName).toUpperCase(), 66, 588, 240);
+                certField('NUMERO DE DOCUMENTO (CC)', cleanAscii(w.document || '-'), 330, 588, 216);
+                certField('CARGO / ROL', cleanAscii(w.role || 'Colaborador'), 66, 554, 240);
+                certField('FECHA Y HORA DE FIRMA', cleanAscii(signedAtStr), 330, 554, 216);
+
+                roundRect(60, 524, 492, 24, 8, { color: rgb(0.91, 0.97, 0.93) });
+                certPage.drawCircle({ x: 75, y: 512, size: 4, color: cGreen });
+                certPage.drawText(`Codigo de Verificacion SHA-256: ${verificationCode}`, { x: 86, y: 508.5, size: 9.5, font: fontBold, color: cGreen });
+
+                // ===== Recuadro con firma manuscrita =====
+                certSection('FIRMA MANUSCRITA DEL COLABORADOR', 468);
+                roundRect(48, 454, 516, 170, 16, { color: rgb(1, 1, 1), borderColor: cAccent, borderWidth: 1.1 });
 
                 const sigDims = sigPngImage.scaleToFit(320, 105);
                 certPage.drawImage(sigPngImage, {
                     x: 48 + (516 - sigDims.width) / 2,
-                    y: 378,
+                    y: 330,
                     width: sigDims.width,
                     height: sigDims.height
                 });
 
-                certPage.drawLine({ start: { x: 160, y: 372 }, end: { x: 452, y: 372 }, thickness: 0.8, color: rgb(0.5, 0.5, 0.5) });
-                certPage.drawText(`${cleanAscii(fullName)} - CC. ${cleanAscii(w.document || '-')}`, { x: 185, y: 357, size: 9, font: fontReg, color: rgb(0.35, 0.35, 0.35) });
+                certPage.drawLine({ start: { x: 160, y: 324 }, end: { x: 452, y: 324 }, thickness: 0.8, color: rgb(0.6, 0.56, 0.52) });
+                const sigCaption = fitText(`${cleanAscii(fullName)} - CC. ${cleanAscii(w.document || '-')}`, fontReg, 9, 380);
+                certPage.drawText(sigCaption, { x: 306 - fontReg.widthOfTextAtSize(sigCaption, 9) / 2, y: 309, size: 9, font: fontReg, color: rgb(0.35, 0.32, 0.3) });
 
-                // Nota legal Ley 527 de 1999
-                certPage.drawText('VALIDEZ JURIDICA (LEY 527 DE 1999 - COLOMBIA):', { x: 48, y: 305, size: 9.5, font: fontBold, color: rgb(0.25, 0.25, 0.25) });
-                certPage.drawText('El firmante declara haber leido y aceptado integramente el contenido del presente documento,', { x: 48, y: 289, size: 9, font: fontReg, color: rgb(0.4, 0.4, 0.4) });
-                certPage.drawText('autenticando su identidad mediante trazo manuscrito y clave PIN personal cifrada en LALY TALENTO.', { x: 48, y: 276, size: 9, font: fontReg, color: rgb(0.4, 0.4, 0.4) });
+                // ===== Nota legal Ley 527 de 1999 =====
+                roundRect(48, 266, 516, 60, 12, { color: cSoft });
+                certPage.drawText('VALIDEZ JURIDICA (LEY 527 DE 1999 - COLOMBIA):', { x: 62, y: 246, size: 9.5, font: fontBold, color: cEspresso });
+                certPage.drawText('El firmante declara haber leido y aceptado integramente el contenido del presente documento,', { x: 62, y: 230, size: 9, font: fontReg, color: rgb(0.4, 0.37, 0.35) });
+                certPage.drawText('autenticando su identidad mediante trazo manuscrito y clave PIN personal cifrada en LALY TALENTO.', { x: 62, y: 217, size: 9, font: fontReg, color: rgb(0.4, 0.37, 0.35) });
+
+                // ===== Pie de p\u00e1gina =====
+                certPage.drawLine({ start: { x: 48, y: 58 }, end: { x: 564, y: 58 }, thickness: 0.6, color: cLine });
+                certPage.drawText('LALY TALENTO - Firma electronica certificada', { x: 48, y: 44, size: 8, font: fontReg, color: cMuted });
+                const footCode = `Verificacion: ${verificationCode}`;
+                certPage.drawText(footCode, { x: 564 - fontBold.widthOfTextAtSize(footCode, 8), y: 44, size: 8, font: fontBold, color: cAccent });
 
                 const signedPdfBase64 = await pdfDoc.saveAsBase64({ dataUri: true });
 
@@ -3930,186 +4293,295 @@
             const { jsPDF } = window.jspdf;
             const pdfDoc = new jsPDF({ format: 'letter' });
 
-            const primaryColor = [45, 23, 14];   
-            const secondaryColor = [187, 116, 52]; 
+            // ===== Paleta y utilidades de maquetación (solo presentación) =====
+            const primaryColor = [45, 23, 14];
+            const secondaryColor = [187, 116, 52];
+            const sandColor = [214, 178, 148];
+            const inkColor = [38, 28, 22];
+            const mutedColor = [128, 116, 108];
+            const lineColor = [234, 227, 220];
+            const softFill = [248, 245, 241];
+            const PAGE_W = 215.9;
+            const M = 20;                 // margen lateral
+            const CW = PAGE_W - M * 2;    // ancho útil
+            const FOOTER_Y = 266;
 
+            const sectionTitle = (label, y) => {
+                pdfDoc.setFillColor(...secondaryColor);
+                pdfDoc.roundedRect(M, y - 3.4, 1.6, 4.6, 0.8, 0.8, 'F');
+                pdfDoc.setFont("helvetica", "bold");
+                pdfDoc.setFontSize(8.5);
+                pdfDoc.setTextColor(...primaryColor);
+                pdfDoc.text(label, M + 4, y, { charSpace: 0.35 });
+            };
+            const field = (label, value, x, y, maxW) => {
+                pdfDoc.setFont("helvetica", "bold");
+                pdfDoc.setFontSize(7);
+                pdfDoc.setTextColor(...mutedColor);
+                pdfDoc.text(label, x, y, { charSpace: 0.3 });
+                pdfDoc.setFont("helvetica", "bold");
+                pdfDoc.setFontSize(10.5);
+                pdfDoc.setTextColor(...inkColor);
+                const lines = pdfDoc.splitTextToSize(String(value || '-'), maxW);
+                pdfDoc.text(lines, x, y + 5.2);
+                return lines.length;
+            };
+            const ensureSpace = (y, needed) => {
+                if (y + needed <= FOOTER_Y - 8) return y;
+                pdfDoc.addPage();
+                pdfDoc.setFillColor(...primaryColor);
+                pdfDoc.rect(0, 0, PAGE_W, 14, 'F');
+                pdfDoc.setFillColor(...secondaryColor);
+                pdfDoc.rect(0, 14, PAGE_W, 1.2, 'F');
+                pdfDoc.setFont("helvetica", "bold");
+                pdfDoc.setFontSize(9);
+                pdfDoc.setTextColor(255, 255, 255);
+                pdfDoc.text("LALY TALENTO  ·  CONSTANCIA DE PAGO DIGITAL", M, 9);
+                return 28;
+            };
+
+            // ===== CABECERA =====
             pdfDoc.setFillColor(...primaryColor);
-            pdfDoc.rect(0, 0, 215.9, 45, 'F');
+            pdfDoc.rect(0, 0, PAGE_W, 40, 'F');
+            pdfDoc.setFillColor(64, 34, 20);
+            pdfDoc.circle(PAGE_W - 8, 4, 34, 'F');
+            pdfDoc.setFillColor(84, 44, 28);
+            pdfDoc.circle(PAGE_W - 2, -6, 22, 'F');
+            pdfDoc.setFillColor(...secondaryColor);
+            pdfDoc.rect(0, 40, PAGE_W, 1.6, 'F');
+
+            pdfDoc.setTextColor(...sandColor);
+            pdfDoc.setFont("helvetica", "bold");
+            pdfDoc.setFontSize(8);
+            pdfDoc.text("CONSTANCIA DE PAGO DIGITAL", M, 14, { charSpace: 0.6 });
 
             pdfDoc.setTextColor(255, 255, 255);
-            pdfDoc.setFontSize(26);
-            pdfDoc.setFont("helvetica", "bold");
-            pdfDoc.text("LALY TALENTO", 107.95, 22, { align: "center" });
-            
-            pdfDoc.setFontSize(14);
+            pdfDoc.setFontSize(24);
+            pdfDoc.text("LALY TALENTO", M, 24.5);
+
             pdfDoc.setFont("helvetica", "normal");
-            pdfDoc.setTextColor(200, 178, 162); 
-            pdfDoc.text("CONSTANCIA DE PAGO DIGITAL", 107.95, 32, { align: "center" });
+            pdfDoc.setFontSize(9);
+            pdfDoc.setTextColor(...sandColor);
+            pdfDoc.text("Gestión integral de personal y finanzas", M, 31.5);
 
             if (p.paymentNumber) {
-                pdfDoc.setFontSize(10);
+                const numTxt = `N.º ${p.paymentNumber}`;
                 pdfDoc.setFont("helvetica", "bold");
+                pdfDoc.setFontSize(10);
+                const pillW = pdfDoc.getTextWidth(numTxt) + 10;
+                pdfDoc.setFillColor(...secondaryColor);
+                pdfDoc.roundedRect(PAGE_W - M - pillW, 11, pillW, 9, 4.5, 4.5, 'F');
                 pdfDoc.setTextColor(255, 255, 255);
-                pdfDoc.text(`N.º ${p.paymentNumber}`, 195.9, 15, { align: "right" });
+                pdfDoc.text(numTxt, PAGE_W - M - pillW / 2, 16.9, { align: "center" });
             }
 
-            let startY = 60;
+            // ===== TARJETA DEL COLABORADOR =====
+            let startY = 50;
+            const cardH = 36;
+            pdfDoc.setFillColor(...softFill);
+            pdfDoc.setDrawColor(...lineColor);
+            pdfDoc.setLineWidth(0.3);
+            pdfDoc.roundedRect(M, startY, CW, cardH, 4, 4, 'FD');
 
+            const photoX = M + 5, photoY = startY + 4, photoS = 28;
             if (w.photo) {
-                try { pdfDoc.addImage(w.photo, 'JPEG', 20, startY, 32, 32); } catch(e) {}
+                pdfDoc.setFillColor(255, 255, 255);
+                pdfDoc.roundedRect(photoX - 1, photoY - 1, photoS + 2, photoS + 2, 3, 3, 'F');
+                try { pdfDoc.addImage(w.photo, 'JPEG', photoX, photoY, photoS, photoS); } catch(e) {}
             } else {
-                pdfDoc.setDrawColor(...primaryColor);
-                pdfDoc.rect(20, startY, 32, 32);
-                pdfDoc.setTextColor(...primaryColor);
-                pdfDoc.setFontSize(12);
-                pdfDoc.text("SIN FOTO", 36, startY + 18, { align: "center" });
+                pdfDoc.setFillColor(...primaryColor);
+                pdfDoc.roundedRect(photoX, photoY, photoS, photoS, 4, 4, 'F');
+                pdfDoc.setTextColor(255, 255, 255);
+                pdfDoc.setFont("helvetica", "bold");
+                pdfDoc.setFontSize(13);
+                pdfDoc.text(window.getInitials(w.name || ''), photoX + photoS / 2, photoY + photoS / 2 + 2, { align: "center" });
+                pdfDoc.setFontSize(6);
+                pdfDoc.setTextColor(...sandColor);
+                pdfDoc.text("SIN FOTO", photoX + photoS / 2, photoY + photoS - 3, { align: "center" });
             }
 
+            const infoX = photoX + photoS + 7;
             pdfDoc.setTextColor(...primaryColor);
-            pdfDoc.setFontSize(16);
+            pdfDoc.setFontSize(14);
             pdfDoc.setFont("helvetica", "bold");
-            pdfDoc.text(`${w.name} ${w.lastname || ''}`.toUpperCase(), 60, startY + 8);
-            
-            pdfDoc.setFontSize(11);
-            pdfDoc.setTextColor(80, 80, 80);
-            pdfDoc.setFont("helvetica", "bold"); pdfDoc.text("Cédula:", 60, startY + 16);
-            pdfDoc.setFont("helvetica", "normal"); pdfDoc.text(w.document || '-', 78, startY + 16);
-            
-            pdfDoc.setFont("helvetica", "bold"); pdfDoc.text("Rol:", 60, startY + 22);
-            pdfDoc.setFont("helvetica", "normal"); pdfDoc.text(w.role || '-', 70, startY + 22);
-            
-            pdfDoc.setFont("helvetica", "bold"); pdfDoc.text("Perfil:", 60, startY + 28);
-            pdfDoc.setFont("helvetica", "normal"); pdfDoc.text(w.specialties || 'General', 73, startY + 28);
+            const nameLine = pdfDoc.splitTextToSize(`${w.name} ${w.lastname || ''}`.toUpperCase(), CW - (infoX - M) - 6)[0];
+            pdfDoc.text(nameLine, infoX, startY + 12);
 
-            startY += 45;
-
-            // CUADRO DE INFORMACIÓN DEL SERVICIO Y PAGO
-            let box1Y = startY;
-            pdfDoc.setDrawColor(...secondaryColor);
-            pdfDoc.setLineWidth(0.5);
-            pdfDoc.roundedRect(20, box1Y, 175.9, 95, 3, 3);
-            
-            pdfDoc.setFillColor(...secondaryColor);
-            pdfDoc.roundedRect(20, box1Y, 175.9, 12, 3, 3, 'F');
-            pdfDoc.setTextColor(255, 255, 255);
-            pdfDoc.setFontSize(12);
+            const colW = (CW - (infoX - M) - 6) / 3;
+            field("CÉDULA", w.document || '-', infoX, startY + 21, colW - 3);
+            field("ROL", w.role || '-', infoX + colW, startY + 21, colW - 3);
             pdfDoc.setFont("helvetica", "bold");
-            pdfDoc.text("INFORMACIÓN DEL SERVICIO Y PAGO", 107.95, box1Y + 8, { align: "center" });
+            pdfDoc.setFontSize(10.5);
+            let perfilLines = pdfDoc.splitTextToSize(String(w.specialties || 'General'), colW - 1);
+            if (perfilLines.length > 3) {
+                perfilLines = perfilLines.slice(0, 3);
+                perfilLines[2] = String(perfilLines[2]).slice(0, -3) + '...';
+            }
+            field("PERFIL", perfilLines.join('\n'), infoX + colW * 2, startY + 21, colW - 1);
 
-            let lineY = box1Y + 22;
-            pdfDoc.setTextColor(50, 50, 50);
-            pdfDoc.setFontSize(11);
-            
-            const lCol = 25; const rCol = 120;
+            // ===== DETALLE DEL SERVICIO =====
+            startY += cardH + 10;
+            sectionTitle("DETALLE DEL SERVICIO", startY);
+            startY += 4;
 
-            pdfDoc.setFont("helvetica", "bold"); pdfDoc.text("Servicio:", lCol, lineY);
             const serviceText = p.service || p.eventName || '-';
-            pdfDoc.setFont("helvetica", "normal"); pdfDoc.text(serviceText, lCol + 18, lineY);
-
-            pdfDoc.setFont("helvetica", "bold"); pdfDoc.text("Fecha Evento:", rCol, lineY);
-            pdfDoc.setFont("helvetica", "normal"); pdfDoc.text(p.eventDate || '-', rCol + 28, lineY);
-
-            lineY += 12;
             let notesText = p.notes || 'Ninguna';
             if (p.location) notesText = `Lugar: ${p.location}. ${notesText}`;
-            
-            pdfDoc.setFont("helvetica", "bold"); pdfDoc.text("Observaciones:", lCol, lineY);
-            const splitNotes = pdfDoc.splitTextToSize(notesText, 65);
-            pdfDoc.setFont("helvetica", "normal"); pdfDoc.text(splitNotes, lCol + 32, lineY);
 
-            pdfDoc.setFont("helvetica", "bold"); pdfDoc.text("Fecha de Pago:", rCol, lineY);
-            pdfDoc.setFont("helvetica", "normal"); pdfDoc.text(p.paymentDate || '-', rCol + 30, lineY);
+            pdfDoc.setFont("helvetica", "bold");
+            pdfDoc.setFontSize(10.5);
+            const serviceLines = pdfDoc.splitTextToSize(serviceText, 78).length;
+            pdfDoc.setFont("helvetica", "normal");
+            pdfDoc.setFontSize(10);
+            const splitNotes = pdfDoc.splitTextToSize(notesText, CW - 12);
 
-            // DESGLOSE DE VALORES (Breakdown)
-            lineY += 12 + ((splitNotes.length - 1) * 4);
+            const row1H = 10 + serviceLines * 4.6;
+            const row2H = 9 + splitNotes.length * 4.4;
+            const svcH = row1H + row2H + 6;
+            startY = ensureSpace(startY, svcH);
 
-            pdfDoc.setDrawColor(220, 220, 220);
+            pdfDoc.setFillColor(255, 255, 255);
+            pdfDoc.setDrawColor(...lineColor);
+            pdfDoc.roundedRect(M, startY, CW, svcH, 4, 4, 'FD');
+
+            const lCol = M + 6;
+            const mCol = M + 96;
+            const rCol = M + 138;
+            field("SERVICIO", serviceText, lCol, startY + 8, 78);
+            field("FECHA DEL EVENTO", p.eventDate || '-', mCol, startY + 8, 38);
+            field("FECHA DE PAGO", p.paymentDate || '-', rCol, startY + 8, 34);
+
+            const divY = startY + row1H + 2;
+            pdfDoc.setDrawColor(...lineColor);
             pdfDoc.setLineWidth(0.3);
-            pdfDoc.line(25, lineY, 190.9, lineY); 
-            
-            lineY += 10;
+            pdfDoc.line(lCol, divY, M + CW - 6, divY);
+
+            pdfDoc.setFont("helvetica", "bold");
+            pdfDoc.setFontSize(7);
+            pdfDoc.setTextColor(...mutedColor);
+            pdfDoc.text("OBSERVACIONES", lCol, divY + 6, { charSpace: 0.3 });
+            pdfDoc.setFont("helvetica", "normal");
+            pdfDoc.setFontSize(10);
+            pdfDoc.setTextColor(...inkColor);
+            pdfDoc.text(splitNotes, lCol, divY + 11.2);
+
+            startY += svcH + 9;
+
+            // ===== DESGLOSE DE VALORES =====
+            startY = ensureSpace(startY, 47);
+            sectionTitle("DESGLOSE DE VALORES", startY);
+            startY += 4;
+
             const baseAmt = p.baseAmount !== undefined ? p.baseAmount : p.amount;
             const surchargeAmt = p.surcharge || 0;
-            
-            pdfDoc.setFont("helvetica", "bold"); pdfDoc.text("Valor del Servicio:", lCol, lineY);
-            pdfDoc.setFont("helvetica", "normal"); pdfDoc.text(formatCOP(baseAmt), lCol + 36, lineY);
 
-            pdfDoc.setFont("helvetica", "bold"); pdfDoc.text("Valor Recargos:", rCol, lineY);
-            pdfDoc.setFont("helvetica", "normal"); pdfDoc.text(formatCOP(surchargeAmt), rCol + 32, lineY);
+            pdfDoc.setFillColor(255, 255, 255);
+            pdfDoc.setDrawColor(...lineColor);
+            pdfDoc.roundedRect(M, startY, CW, 38, 4, 4, 'FD');
 
-            lineY += 18;
-            pdfDoc.setFontSize(16);
+            const amountRow = (label, value, y) => {
+                pdfDoc.setFont("helvetica", "normal");
+                pdfDoc.setFontSize(10.5);
+                pdfDoc.setTextColor(...mutedColor);
+                pdfDoc.text(label, lCol, y);
+                pdfDoc.setFont("helvetica", "bold");
+                pdfDoc.setTextColor(...inkColor);
+                pdfDoc.text(value, M + CW - 6, y, { align: "right" });
+            };
+            amountRow("Valor del servicio", formatCOP(baseAmt), startY + 8.5);
+            pdfDoc.setDrawColor(...lineColor);
+            pdfDoc.setLineDashPattern([0.8, 0.8], 0);
+            pdfDoc.line(lCol, startY + 12, M + CW - 6, startY + 12);
+            pdfDoc.setLineDashPattern([], 0);
+            amountRow("Valor recargos", formatCOP(surchargeAmt), startY + 18);
+
+            // Bloque de total destacado
+            const totY = startY + 21.5;
+            pdfDoc.setFillColor(...primaryColor);
+            pdfDoc.roundedRect(M + 3, totY, CW - 6, 13.5, 3.5, 3.5, 'F');
+            pdfDoc.setFillColor(...secondaryColor);
+            pdfDoc.roundedRect(M + 3, totY, 3, 13.5, 1.5, 1.5, 'F');
             pdfDoc.setFont("helvetica", "bold");
-            pdfDoc.setTextColor(...primaryColor);
-            pdfDoc.text(`TOTAL PAGADO: ${formatCOP(p.amount)}`, 107.95, lineY, { align: "center" });
-
-            // Siguiente Sección
-            startY = box1Y + 105;
-
-            pdfDoc.setDrawColor(200, 200, 200);
-            pdfDoc.roundedRect(20, startY, 175.9, 35, 3, 3);
-            
-            pdfDoc.setFillColor(245, 245, 245);
-            pdfDoc.roundedRect(20, startY, 175.9, 10, 3, 3, 'F');
-            pdfDoc.setTextColor(80, 80, 80);
-            pdfDoc.setFontSize(11);
-            pdfDoc.setFont("helvetica", "bold");
-            pdfDoc.text("DESTINO DE LOS FONDOS", 107.95, startY + 7, { align: "center" });
-
-            startY += 18;
-            pdfDoc.setTextColor(100, 100, 100);
-            pdfDoc.setFontSize(10);
-            
-            pdfDoc.setFont("helvetica", "bold"); pdfDoc.text("Banco:", lCol, startY);
-            pdfDoc.setFont("helvetica", "normal"); pdfDoc.text(p.bankName || '-', lCol + 14, startY);
-            
-            pdfDoc.setFont("helvetica", "bold"); pdfDoc.text("Tipo:", rCol, startY);
-            pdfDoc.setFont("helvetica", "normal"); pdfDoc.text(p.bankType || '-', rCol + 10, startY);
-
-            startY += 8;
-            pdfDoc.setFont("helvetica", "bold"); pdfDoc.text("Cuenta N°:", lCol, startY);
-            pdfDoc.setFont("helvetica", "normal"); pdfDoc.text(p.bankNumber || '-', lCol + 20, startY);
-            
-            pdfDoc.setFont("helvetica", "bold"); pdfDoc.text("Titular:", rCol, startY);
-            pdfDoc.setFont("helvetica", "normal"); pdfDoc.text(p.bankOwner || '-', rCol + 14, startY);
-
-            startY += 35;
-
             pdfDoc.setFontSize(9);
-            pdfDoc.setFont("helvetica", "italic");
-            pdfDoc.setTextColor(120, 120, 120);
-            const declaration = `Declaro que la información contenida en este documento es correcta y corresponde al servicio prestado en el evento relacionado, autorizando el desembolso de los fondos en la cuenta bancaria descrita. Documento generado y validado digitalmente a través de la plataforma oficial Laly Talento.`;
-            const splitText = pdfDoc.splitTextToSize(declaration, 175.9);
-            pdfDoc.text(splitText, 20, startY);
+            pdfDoc.setTextColor(...sandColor);
+            pdfDoc.text("TOTAL PAGADO", M + 11, totY + 8.6, { charSpace: 0.5 });
+            pdfDoc.setFontSize(17);
+            pdfDoc.setTextColor(255, 255, 255);
+            pdfDoc.text(formatCOP(p.amount), M + CW - 9, totY + 9.4, { align: "right" });
 
-            const footerY = 260; 
-            pdfDoc.setDrawColor(220, 220, 220);
-            pdfDoc.line(20, footerY - 5, 195.9, footerY - 5);
-            
-            pdfDoc.setFontSize(8);
-            pdfDoc.setFont("helvetica", "normal");
-            pdfDoc.setTextColor(150, 150, 150);
-            pdfDoc.text(`Generado el: ${new Date().toLocaleString()}`, 20, footerY);
-            pdfDoc.text(`Constancia protegida digitalmente`, 195.9, footerY, { align: "right" });
+            startY += 38 + 9;
+
+            // ===== DESTINO DE LOS FONDOS =====
+            startY = ensureSpace(startY, 40);
+            sectionTitle("DESTINO DE LOS FONDOS", startY);
+            startY += 4;
+
+            pdfDoc.setFillColor(...softFill);
+            pdfDoc.setDrawColor(...lineColor);
+            pdfDoc.roundedRect(M, startY, CW, 30, 4, 4, 'FD');
+            const halfW = CW / 2;
+            field("BANCO", p.bankName || '-', lCol, startY + 8, halfW - 12);
+            field("TIPO DE CUENTA", p.bankType || '-', M + halfW + 4, startY + 8, halfW - 12);
+            field("CUENTA N.º", p.bankNumber || '-', lCol, startY + 20, halfW - 12);
+            field("TITULAR", (pdfDoc.splitTextToSize(String(p.bankOwner || '-'), halfW - 12)[0]), M + halfW + 4, startY + 20, halfW - 12);
+
+            startY += 30 + 8;
+
+            // ===== DECLARACIÓN =====
+            pdfDoc.setFontSize(8.5);
+            pdfDoc.setFont("helvetica", "italic");
+            const declaration = `Declaro que la información contenida en este documento es correcta y corresponde al servicio prestado en el evento relacionado, autorizando el desembolso de los fondos en la cuenta bancaria descrita. Documento generado y validado digitalmente a través de la plataforma oficial Laly Talento.`;
+            const splitText = pdfDoc.splitTextToSize(declaration, CW - 10);
+            startY = ensureSpace(startY, splitText.length * 4 + 4);
+            pdfDoc.setFillColor(...secondaryColor);
+            pdfDoc.rect(M, startY - 3.5, 0.8, splitText.length * 3.9 + 1, 'F');
+            pdfDoc.setTextColor(120, 110, 104);
+            pdfDoc.text(splitText, M + 5, startY);
+
+            // ===== PIE DE PÁGINA (todas las páginas) =====
+            const generatedAt = new Date().toLocaleString();
+            const totalPagesMain = pdfDoc.getNumberOfPages();
+            for (let i = 1; i <= totalPagesMain; i++) {
+                pdfDoc.setPage(i);
+                pdfDoc.setDrawColor(...lineColor);
+                pdfDoc.setLineWidth(0.3);
+                pdfDoc.line(M, FOOTER_Y - 5, PAGE_W - M, FOOTER_Y - 5);
+                pdfDoc.setFontSize(7.5);
+                pdfDoc.setFont("helvetica", "normal");
+                pdfDoc.setTextColor(150, 140, 132);
+                pdfDoc.text(`Generado el: ${generatedAt}`, M, FOOTER_Y);
+                pdfDoc.setFont("helvetica", "bold");
+                pdfDoc.setTextColor(...secondaryColor);
+                pdfDoc.text(`Constancia protegida digitalmente`, PAGE_W - M, FOOTER_Y, { align: "right" });
+            }
+            pdfDoc.setPage(totalPagesMain);
 
             if (p.receiptImage) {
                 pdfDoc.addPage();
-                
+
                 pdfDoc.setFillColor(...primaryColor);
-                pdfDoc.rect(0, 0, 215.9, 30, 'F');
-                pdfDoc.setTextColor(255, 255, 255);
-                pdfDoc.setFontSize(18);
+                pdfDoc.rect(0, 0, PAGE_W, 28.4, 'F');
+                pdfDoc.setFillColor(64, 34, 20);
+                pdfDoc.circle(PAGE_W - 8, 2, 24, 'F');
+                pdfDoc.setFillColor(...secondaryColor);
+                pdfDoc.rect(0, 28.4, PAGE_W, 1.6, 'F');
+
                 pdfDoc.setFont("helvetica", "bold");
-                pdfDoc.text("LALY TALENTO", 107.95, 14, { align: "center" });
-                pdfDoc.setFontSize(10);
-                pdfDoc.setTextColor(200, 178, 162); 
-                pdfDoc.text("COMPROBANTE DE PAGO ANEXO", 107.95, 22, { align: "center" });
-                
+                pdfDoc.setFontSize(7.5);
+                pdfDoc.setTextColor(...sandColor);
+                pdfDoc.text("COMPROBANTE DE PAGO ANEXO", M, 12, { charSpace: 0.6 });
+                pdfDoc.setFontSize(17);
+                pdfDoc.setTextColor(255, 255, 255);
+                pdfDoc.text("LALY TALENTO", M, 21);
+
                 if (p.paymentNumber) {
+                    const numTxt = `N.º ${p.paymentNumber}`;
                     pdfDoc.setFontSize(9);
-                    pdfDoc.setFont("helvetica", "bold");
+                    const pillW = pdfDoc.getTextWidth(numTxt) + 9;
+                    pdfDoc.setFillColor(...secondaryColor);
+                    pdfDoc.roundedRect(PAGE_W - M - pillW, 10, pillW, 8, 4, 4, 'F');
                     pdfDoc.setTextColor(255, 255, 255);
-                    pdfDoc.text(`N.º ${p.paymentNumber}`, 195.9, 18, { align: "right" });
+                    pdfDoc.text(numTxt, PAGE_W - M - pillW / 2, 15.3, { align: "center" });
                 }
 
                 try {
