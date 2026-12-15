@@ -193,7 +193,7 @@
         #main-content .card-shadow.cursor-pointer:active { transform: scale(0.985); }
 
         #desktop-nav button:active { transform: scale(0.98); }
-        #mobile-nav button:active { transform: scale(0.92); }
+        #mobile-nav button:active { transform: none; opacity: 0.75; }
         #mobile-nav button[data-active="true"] .mobile-icon-pill {
             transform: translateY(-1px);
         }
@@ -393,15 +393,26 @@
         }
 
         /* ---------- Barra de pestañas inferior (glass, estilo iOS / Material 3) ---------- */
+        /* Menú fijo: anclado al borde inferior a todo lo ancho, sin flotar ni desplazarse */
         #mobile-nav-wrapper {
-            background: rgba(255, 255, 255, 0.8);
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            transform: none;
+            background: rgba(255, 255, 255, 0.92);
             -webkit-backdrop-filter: blur(22px) saturate(180%);
             backdrop-filter: blur(22px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.7);
-            border-radius: 26px;
-            padding: 6px;
-            box-shadow: var(--shadow-float), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 0;
+            border-top: 1px solid rgba(45, 23, 14, 0.08);
+            border-radius: 0;
+            padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+            box-shadow: 0 -8px 24px -12px rgba(24, 12, 7, 0.18);
         }
+        #mobile-nav { max-width: 32rem; margin: 0 auto; }
         #mobile-nav button {
             color: #8f847c;
             border-radius: 18px;
@@ -415,12 +426,12 @@
             padding: 5px 14px;
             border-radius: 999px;
             background: transparent;
-            transition: background-color 0.25s ease, transform 0.4s var(--ease-spring), box-shadow 0.25s ease, color 0.2s ease;
+            transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
         }
         #mobile-nav button[data-active="true"] .mobile-icon-pill {
             background: var(--accent-grad);
             color: #ffffff;
-            transform: translateY(-1px) scale(1.06);
+            transform: none;
             box-shadow: 0 8px 18px -8px rgba(187, 116, 52, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.25);
         }
         #mobile-nav button > span { font-size: 10px; letter-spacing: -0.01em; }
